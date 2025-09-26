@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge - Community Food Rescue Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">🌉 FoodBridge</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button id="loginBtn" class="auth-btn">Login</button>
+                    <button id="registerBtn" class="auth-btn register">Register</button>
+                    <div id="userMenu" class="user-menu" style="display: none;">
+                        <span id="userGreeting"></span>
+                        <a href="dashboard.html" class="auth-btn dashboard">Dashboard</a>
+                        <button id="logoutBtn" class="auth-btn">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Bridging the Gap Between Food Waste and Food Need</h1>
+                    <p>Connect restaurants, groceries, and food businesses with community organizations to rescue perfectly good food from going to waste.</p>
+                    <div class="cta-buttons">
+                        <a href="dashboard.html" class="cta-button primary">Get Started</a>
+                        <a href="#how-it-works" class="cta-button secondary">Learn More</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="stats-section">
+                <h2>Making a Real Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">40%</span>
+                        <span>of food is wasted globally</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">828M</span>
+                        <span>people face hunger worldwide</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">$1T</span>
+                        <span>economic losses from food waste</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="how-it-works" class="how-it-works">
+                <h2>Simple. Effective. Impactful.</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <div class="step-icon">🏪</div>
+                        <h3>List Food</h3>
+                        <p>Businesses post surplus food donations with pickup details</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">🔍</div>
+                        <h3>Browse & Discover</h3>
+                        <p>Organizations search and find suitable food donations nearby</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">🤝</div>
+                        <h3>Get Matched</h3>
+                        <p>Smart matching connects donors with recipients automatically</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">🚚</div>
+                        <h3>Coordinate Pickup</h3>
+                        <p>Volunteers accept delivery requests and coordinate logistics</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">✅</div>
+                        <h3>Complete Delivery</h3>
+                        <p>Track progress and confirm successful food rescue missions</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">📊</div>
+                        <h3>Track Impact</h3>
+                        <p>Monitor community impact and celebrate collective achievements</p>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <a href="dashboard.html" class="cta-button">Start Making a Difference</a>
+                </div>
+            </section>
+
+            <section id="contact" class="contact-section">
+                <h2>Ready to Join the Movement?</h2>
+                <p>Whether you're a food business, community organization, or volunteer driver, FoodBridge connects you to reduce waste and fight hunger.</p>
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <h3>🏪 Food Businesses</h3>
+                        <p>Turn waste into community impact</p>
+                        <a href="dashboard.html" class="contact-btn">Get Started</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3>🏠 Organizations</h3>
+                        <p>Access fresh food donations</p>
+                        <a href="dashboard.html" class="contact-btn">Find Food</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3>🚚 Volunteers</h3>
+                        <p>Help deliver hope</p>
+                        <a href="dashboard.html" class="contact-btn">Volunteer</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Login to FoodBridge</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Join FoodBridge</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Organization/Business Name:</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password:</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Role:</label>
+                        <select id="registerRole" name="role" required>
+                            <option value="">Select your role...</option>
+                            <option value="food_donor">Food Donor (Restaurant/Store)</option>
+                            <option value="food_recipient">Food Recipient (Charity/Organization)</option>
+                            <option value="volunteer">Volunteer (Transportation)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number:</label>
+                        <input type="tel" id="registerPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAddress">Address:</label>
+                        <textarea id="registerAddress" name="address" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FoodBridge. Connecting communities, reducing waste, fighting hunger.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

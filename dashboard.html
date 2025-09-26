@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FoodBridge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">🌉 FoodBridge</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#donations">Donations</a></li>
+                    <li><a href="#analytics">Analytics</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button id="loginBtn" class="auth-btn">Login</button>
+                    <button id="registerBtn" class="auth-btn register">Register</button>
+                    <div id="userMenu" class="user-menu" style="display: none;">
+                        <span id="userGreeting"></span>
+                        <button id="logoutBtn" class="auth-btn">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section id="welcomeSection" class="welcome-section">
+                <h1>Welcome to Your FoodBridge Dashboard</h1>
+                <p>Connect, coordinate, and make a difference in your community.</p>
+                <div class="welcome-actions">
+                    <button id="welcomeLogin" class="cta-button primary">Login</button>
+                    <button id="welcomeRegister" class="cta-button secondary">Register</button>
+                </div>
+            </section>
+
+            <section id="dashboard" class="dashboard-section" style="display: none;">
+                <div class="dashboard-header">
+                    <h1>Your Dashboard</h1>
+                    <p class="dashboard-subtitle">Manage your food rescue activities</p>
+                </div>
+                <div id="dashboardContent"></div>
+            </section>
+
+            <section id="donationSection" class="donation-section" style="display: none;">
+                <div class="section-header">
+                    <h2>List a Food Donation</h2>
+                </div>
+                <form id="donationForm" class="donation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="donationTitle">Donation Title *</label>
+                            <input type="text" id="donationTitle" name="donationTitle" required placeholder="e.g., Fresh Vegetables from Restaurant">
+                        </div>
+                        <div class="form-group">
+                            <label for="foodType">Food Type *</label>
+                            <select id="foodType" name="foodType" required>
+                                <option value="">Select food type</option>
+                                <option value="prepared-meals">Prepared Meals</option>
+                                <option value="fresh-produce">Fresh Produce</option>
+                                <option value="baked-goods">Baked Goods</option>
+                                <option value="dairy-products">Dairy Products</option>
+                                <option value="packaged-goods">Packaged Goods</option>
+                                <option value="beverages">Beverages</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity (servings) *</label>
+                            <input type="number" id="quantity" name="quantity" min="1" max="1000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupTime">Pickup Time *</label>
+                        <input type="datetime-local" id="pickupTime" name="pickupTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryTime">Food Expiry Date/Time *</label>
+                        <input type="datetime-local" id="expiryTime" name="expiryTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Additional details about the food..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">List Food Donation</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Login to FoodBridge</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Join FoodBridge</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Organization/Business Name:</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password:</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Role:</label>
+                        <select id="registerRole" name="role" required>
+                            <option value="">Select your role...</option>
+                            <option value="food_donor">Food Donor (Restaurant/Store)</option>
+                            <option value="food_recipient">Food Recipient (Charity/Organization)</option>
+                            <option value="volunteer">Volunteer (Transportation)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number:</label>
+                        <input type="tel" id="registerPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAddress">Address:</label>
+                        <textarea id="registerAddress" name="address" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FoodBridge. Connecting communities, reducing waste, fighting hunger.</p>
+        </div>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
